@@ -11,22 +11,33 @@ export const SITE_DESCRIPTION =
 export const PLACEHOLDER_SALES_EMAIL = "hello@example.com"
 
 export const NAV_LINKS = [
-  { href: "#features", label: "Product" },
-  { href: "#integrations", label: "Integrations" },
-  { href: "#use-cases", label: "Use cases" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#features", label: "Features" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#contact", label: "Contact Us" },
 ] as const
 
 export const HERO = {
-  eyebrow: "AI support agent for your website",
-  title: "A chatbot for your website. Your customers get answers.",
+  title: "Intelligent Conversations. Exceptional Customer Experiences.",
+  titleLines: [
+    "Intelligent Conversations.",
+    "Exceptional Customer",
+    "Experiences.",
+  ],
   subtitle:
-    "Train AskDesk on your website, docs and files in minutes. It answers visitors around the clock, cites its sources, captures leads, and hands tricky chats to your team.",
-  primary: "Build your chatbot free",
-  secondary: "See it answer",
-  micro: "No credit card · Live in minutes · Works on any website",
+    "An AI chatbot trained on your website, built to answer visitors and elevate every customer conversation.",
+  primary: "Learn More",
+  aboutLabel: "About",
+  aboutTitle: "Meet the AI That Fits Into Your Everyday Support",
+  aboutStat: "24k",
+  availability: "Availability:",
+  languages: ["English", "Spanish", "Hindi"],
 } as const
+
+export const HERO_AVATARS = [
+  { src: "/landing/avatar-1.jpg", alt: "" },
+  { src: "/landing/avatar-2.jpg", alt: "" },
+  { src: "/landing/avatar-3.jpg", alt: "" },
+] as const
 
 export const DEMO_SITE = {
   name: "Northside Dental",

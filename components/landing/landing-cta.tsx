@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 /** Closing signup card. */
 export function LandingCta({ isAuthenticated }: { isAuthenticated: boolean }) {
   return (
-    <LandingSection>
+    <LandingSection id="contact">
       <div className="relative overflow-hidden rounded-3xl border bg-card px-6 py-16 text-center shadow-sm">
         <div
           aria-hidden

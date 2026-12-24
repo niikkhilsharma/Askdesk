@@ -1,0 +1,129 @@
+/* Landing-only theme. Remaps shadcn tokens under .landing-theme so the
+   dashboard palette in globals.css stays unchanged. */
+
+.landing-theme {
+  --background: oklch(0.997 0.003 84.6);
+  --foreground: oklch(0.178 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.178 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.178 0 0);
+  --primary: oklch(0.615 0.228 299.1);
+  --primary-foreground: oklch(0.99 0.01 300);
+  --secondary: oklch(0.93 0.045 304.4);
+  --secondary-foreground: oklch(0.38 0.14 299);
+  --muted: oklch(0.962 0.012 300);
+  --muted-foreground: oklch(0.45 0.02 280);
+  --accent: oklch(0.93 0.045 304.4);
+  --hero-warm: oklch(0.968 0.046 90);
+  --hero-lavender: oklch(0.84 0.1 304);
+  --hero-lavender-mid: oklch(0.9 0.065 305);
+  --accent-foreground: oklch(0.38 0.14 299);
+  --border: oklch(0.92 0.018 300);
+  --input: oklch(0.92 0.018 300);
+  --ring: oklch(0.615 0.228 299.1);
+  --radius: 0.25rem;
+  color-scheme: light;
+}
+
+.dark .landing-theme {
+  --background: oklch(0.24 0.03 80);
+  --foreground: oklch(0.97 0.01 300);
+  --card: oklch(0.25 0.025 300);
+  --card-foreground: oklch(0.97 0.01 300);
+  --popover: oklch(0.25 0.025 300);
+  --popover-foreground: oklch(0.97 0.01 300);
+  --primary: oklch(0.7 0.2 299);
+  --primary-foreground: oklch(0.18 0.04 300);
+  --secondary: oklch(0.3 0.04 300);
+  --secondary-foreground: oklch(0.95 0.02 300);
+  --muted: oklch(0.28 0.03 300);
+  --muted-foreground: oklch(0.75 0.02 300);
+  --accent: oklch(0.3 0.04 300);
+  --hero-warm: oklch(0.34 0.04 90);
+  --hero-lavender: oklch(0.4 0.08 304);
+  --hero-lavender-mid: oklch(0.34 0.05 305);
+  --accent-foreground: oklch(0.95 0.02 300);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.7 0.2 299);
+  color-scheme: dark;
+}
+
+/* Lavender wash on the right, strongest at the top-right and fading down. */
+.landing-wash-lavender {
+  background:
+    linear-gradient(
+      to left,
+      color-mix(in oklch, var(--hero-lavender-mid) 94%, transparent) 0%,
+      color-mix(in oklch, var(--hero-lavender-mid) 55%, transparent) 22%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 48rem 44rem at 104% -4%,
+      var(--hero-lavender) 0%,
+      color-mix(in oklch, var(--hero-lavender) 58%, transparent) 42%,
+      transparent 74%
+    );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 58%,
+    transparent 90%
+  );
+}
+
+@media (max-width: 639px) {
+  .landing-wash-lavender {
+    background:
+      linear-gradient(
+        to left,
+        color-mix(in oklch, var(--hero-lavender-mid) 88%, transparent) 0%,
+        transparent 34%
+      ),
+      radial-gradient(
+        ellipse 16rem 20rem at 110% -8%,
+        var(--hero-lavender) 0%,
+        transparent 72%
+      );
+  }
+}
+
+/* Warm wash in the lower-left, matching the original hero. */
+.landing-wash-warm {
+  background:
+    radial-gradient(
+      ellipse 56rem 50rem at -8% 100%,
+      var(--hero-warm) 0%,
+      color-mix(in oklch, var(--hero-warm) 82%, transparent) 40%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 26rem 32rem at -6% 72%,
+      color-mix(in oklch, var(--hero-warm) 70%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+/* Faint grid that starts near 20% from the left and continues to the edge. */
+.landing-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--foreground) 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--foreground) 3.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4.675rem 2.4rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 20%,
+    black 30%,
+    black 100%
+  );
+}
