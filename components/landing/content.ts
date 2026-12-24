@@ -34,9 +34,9 @@ export const HERO = {
 } as const
 
 export const HERO_AVATARS = [
-  { src: "/landing/avatar-1.jpg", alt: "AskDesk customer" },
-  { src: "/landing/avatar-2.jpg", alt: "AskDesk customer" },
-  { src: "/landing/avatar-3.jpg", alt: "AskDesk customer" },
+  { src: "/landing/avatar-1.jpg", alt: "" },
+  { src: "/landing/avatar-2.jpg", alt: "" },
+  { src: "/landing/avatar-3.jpg", alt: "" },
 ] as const
 
 export const DEMO_SITE = {
