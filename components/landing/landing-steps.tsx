@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/site-url"
 /** Three setup steps, each with a small coded preview. */
 export function LandingSteps() {
   return (
-    <LandingSection muted titleId="steps-title">
+    <LandingSection muted id="how-it-works" titleId="steps-title">
       <LandingHeading
         id="steps-title"
         title="Live on your site in three steps"

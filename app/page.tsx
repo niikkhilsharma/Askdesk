@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import "./landing-theme.css"
 import { auth } from "@/auth"
 import {
   SITE_DESCRIPTION,
