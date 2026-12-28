@@ -1,14 +1,18 @@
-import { GalleryVerticalEnd } from "lucide-react"
 import Link from "next/link"
 
+import { cn } from "@/lib/utils"
+
 /** Renders the AskDesk wordmark linking back to the homepage. */
-export function LandingLogo() {
+export function LandingLogo({ className }: { className?: string }) {
   return (
-    <Link href="/" className="flex shrink-0 items-center gap-2 font-medium">
-      <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-        <GalleryVerticalEnd className="size-4" />
-      </div>
-      <span className="font-heading">AskDesk</span>
+    <Link
+      href="/"
+      className={cn(
+        "w-fit font-heading text-xl font-semibold tracking-tight text-foreground",
+        className
+      )}
+    >
+      AskDesk
     </Link>
   )
 }

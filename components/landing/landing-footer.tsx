@@ -2,9 +2,8 @@ import Link from "next/link"
 
 import { FOOTER_COLUMNS, FOOTER_TAGLINE } from "@/components/landing/content"
 import { LandingLogo } from "@/components/landing/landing-logo"
-import { LandingThemeToggle } from "@/components/landing/landing-theme-toggle"
 
-/** Site footer with section links and the theme control. */
+/** Site footer with section links. */
 export function LandingFooter() {
   return (
     <footer className="border-t">
@@ -34,11 +33,10 @@ export function LandingFooter() {
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between gap-3 border-t pt-6">
+        <div className="border-t pt-6">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} AskDesk
           </p>
-          <LandingThemeToggle />
         </div>
       </div>
     </footer>

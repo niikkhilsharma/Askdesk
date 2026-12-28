@@ -1,14 +1,13 @@
 "use client"
 
-import { Menu } from "lucide-react"
+import { Menu, Phone } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 import { NAV_LINKS } from "@/components/landing/content"
 import { LandingLogo } from "@/components/landing/landing-logo"
-import { LandingPrimaryCta } from "@/components/landing/landing-primary-cta"
-import { LandingThemeToggle } from "@/components/landing/landing-theme-toggle"
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import {
   Sheet,
   SheetClose,
@@ -19,59 +18,54 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { cn } from "@/lib/utils"
 
-/** Sticky marketing header with section links, theme, and account actions. */
+/** Purple pill CTA used in the marketing nav. */
+function LandingNavCta({
+  isAuthenticated,
+  className,
+}: {
+  isAuthenticated: boolean
+  className?: string
+}) {
+  return (
+    <Button size="lg" className={cn("h-11 gap-2 ps-2 pe-5", className)} asChild>
+      <Link href={isAuthenticated ? "/dashboard" : "/signup"}>
+        <span className="flex size-6 items-center justify-center rounded-full bg-white text-black">
+          <Phone className="size-3" />
+        </span>
+        {isAuthenticated ? "Dashboard" : "Contact Us"}
+      </Link>
+    </Button>
+  )
+}
+
+/** Marketing header with wordmark, centered links, and a contact CTA. */
 export function LandingHeader({
   isAuthenticated,
 }: {
   isAuthenticated: boolean
 }) {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  useEffect(() => {
-    /** Shows the header border after the page has moved. */
-    function onScroll() {
-      setScrolled(window.scrollY > 8)
-    }
-
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
-
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b bg-background/80 backdrop-blur",
-        scrolled ? "border-border" : "border-transparent"
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="landing-theme sticky top-0 z-50 bg-transparent text-foreground">
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
         <LandingLogo />
-        <nav aria-label="Page" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Page" className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+              className="rounded-md text-sm text-foreground outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring"
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
-          <LandingThemeToggle />
-          {isAuthenticated ? null : (
-            <Button variant="ghost" asChild>
-              <Link href="/login">Log in</Link>
-            </Button>
-          )}
-          <LandingPrimaryCta isAuthenticated={isAuthenticated} />
+        <div className="hidden justify-end lg:flex">
+          <LandingNavCta isAuthenticated={isAuthenticated} />
         </div>
-        <div className="flex items-center gap-1 lg:hidden">
-          <LandingThemeToggle />
+        <div className="flex justify-end lg:hidden">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button
@@ -83,7 +77,7 @@ export function LandingHeader({
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="landing-theme">
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
                 <SheetDescription>
@@ -103,12 +97,7 @@ export function LandingHeader({
                 ))}
               </nav>
               <SheetFooter>
-                {isAuthenticated ? null : (
-                  <Button variant="outline" asChild>
-                    <Link href="/login">Log in</Link>
-                  </Button>
-                )}
-                <LandingPrimaryCta
+                <LandingNavCta
                   isAuthenticated={isAuthenticated}
                   className="w-full"
                 />

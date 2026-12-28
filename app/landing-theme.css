@@ -1,0 +1,227 @@
+/* Landing-only theme. Remaps shadcn tokens under .landing-theme so the
+   dashboard palette in globals.css stays unchanged. */
+
+.landing-theme {
+  --background: oklch(0.997 0.003 84.6);
+  --foreground: oklch(0.178 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.178 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.178 0 0);
+  --primary: oklch(0.615 0.228 299.1);
+  --primary-foreground: oklch(0.99 0.01 300);
+  --secondary: oklch(0.93 0.045 304.4);
+  --secondary-foreground: oklch(0.38 0.14 299);
+  --muted: oklch(0.962 0.012 300);
+  --muted-foreground: oklch(0.45 0.02 280);
+  --accent: oklch(0.93 0.045 304.4);
+  --hero-wash-from: #eff6ff;
+  --hero-wash-via: #ffffff;
+  --hero-wash-to: #fffbeb;
+  --hero-blob-primary: #1034a6;
+  --hero-blob-secondary: #ffb62e;
+  --hero-blob-blue: #54a2ff;
+  --hero-blob-purple: #c07eff;
+  --hero-blob-amber: #fcbb00;
+  --accent-foreground: oklch(0.38 0.14 299);
+  --border: oklch(0.92 0.018 300);
+  --input: oklch(0.92 0.018 300);
+  --ring: oklch(0.615 0.228 299.1);
+  --radius: 0.25rem;
+  color-scheme: light;
+}
+
+/* Blue-to-amber wash from the reference hero. */
+.landing-hero-wash {
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--hero-wash-from) 95%, transparent),
+    color-mix(in srgb, var(--hero-wash-via) 95%, transparent),
+    color-mix(in srgb, var(--hero-wash-to) 95%, transparent)
+  );
+  mask-image: none;
+}
+
+.landing-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  transform: translateZ(0);
+  will-change: transform;
+  animation: landing-blob-float 12s ease-in-out infinite;
+}
+
+.landing-blob-primary {
+  top: 2.5rem;
+  left: -5rem;
+  width: 15.625rem;
+  height: 15.625rem;
+  background: color-mix(in srgb, var(--hero-blob-primary) 10%, transparent);
+}
+
+.landing-blob-secondary {
+  top: 5rem;
+  right: -2.5rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: color-mix(in srgb, var(--hero-blob-secondary) 15%, transparent);
+  animation-duration: 14s;
+  animation-delay: 1s;
+}
+
+.landing-blob-blue {
+  bottom: -5rem;
+  left: 25%;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: color-mix(in srgb, var(--hero-blob-blue) 10%, transparent);
+  animation-duration: 16s;
+  animation-delay: 2s;
+}
+
+.landing-blob-purple,
+.landing-blob-primary-soft {
+  display: none;
+}
+
+.landing-blob-amber {
+  top: -2.5rem;
+  right: 25%;
+  width: 11.25rem;
+  height: 11.25rem;
+  background: color-mix(in srgb, var(--hero-blob-amber) 10%, transparent);
+  animation-duration: 22s;
+  animation-delay: 2.5s;
+}
+
+@media (min-width: 768px) {
+  .landing-blob {
+    filter: blur(100px);
+  }
+
+  .landing-blob-primary {
+    width: 25rem;
+    height: 25rem;
+    background: color-mix(in srgb, var(--hero-blob-primary) 5%, transparent);
+  }
+
+  .landing-blob-secondary {
+    right: -8rem;
+    width: 21.875rem;
+    height: 21.875rem;
+    background: color-mix(in srgb, var(--hero-blob-secondary) 10%, transparent);
+  }
+
+  .landing-blob-blue {
+    width: 18.75rem;
+    height: 18.75rem;
+    background: color-mix(in srgb, var(--hero-blob-blue) 5%, transparent);
+  }
+
+  .landing-blob-amber {
+    top: -5rem;
+    right: 0;
+    width: 18.75rem;
+    height: 18.75rem;
+    background: color-mix(in srgb, var(--hero-blob-amber) 5%, transparent);
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-blob-primary {
+    width: 31.25rem;
+    height: 31.25rem;
+    background: color-mix(in srgb, var(--hero-blob-primary) 25%, transparent);
+  }
+
+  .landing-blob-secondary {
+    right: -2.5rem;
+    width: 28.125rem;
+    height: 28.125rem;
+    background: color-mix(in srgb, var(--hero-blob-secondary) 35%, transparent);
+  }
+
+  .landing-blob-blue {
+    width: 25rem;
+    height: 25rem;
+    background: color-mix(in srgb, var(--hero-blob-blue) 20%, transparent);
+  }
+
+  .landing-blob-purple,
+  .landing-blob-primary-soft {
+    display: block;
+  }
+
+  .landing-blob-purple {
+    right: -2.5rem;
+    bottom: 5rem;
+    width: 21.875rem;
+    height: 21.875rem;
+    background: color-mix(in srgb, var(--hero-blob-purple) 15%, transparent);
+    animation-duration: 18s;
+    animation-delay: 0.5s;
+  }
+
+  .landing-blob-primary-soft {
+    top: 33.333%;
+    left: 33.333%;
+    width: 18.75rem;
+    height: 18.75rem;
+    background: color-mix(in srgb, var(--hero-blob-primary) 15%, transparent);
+    animation-duration: 20s;
+    animation-delay: 1.5s;
+  }
+
+  .landing-blob-amber {
+    top: -2.5rem;
+    right: 25%;
+    width: 23.75rem;
+    height: 23.75rem;
+    background: color-mix(in srgb, var(--hero-blob-amber) 25%, transparent);
+  }
+}
+
+@keyframes landing-blob-float {
+  0%,
+  100% {
+    transform: translateZ(0) scale(1) translate(0);
+  }
+  25% {
+    transform: translateZ(0) scale(1.1) translate(20px, -20px);
+  }
+  50% {
+    transform: translateZ(0) scale(1.15) translate(0);
+  }
+  75% {
+    transform: translateZ(0) scale(1.1) translate(-20px, 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-blob {
+    animation: none;
+  }
+}
+
+/* Faint grid that starts near 20% from the left and continues to the edge. */
+.landing-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--foreground) 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--foreground) 3.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4.675rem 2.4rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 20%,
+    black 30%,
+    black 100%
+  );
+}

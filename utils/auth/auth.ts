@@ -1,4 +1,3 @@
-import * as userData from "@/dummy-data/user.json"
 import bcrypt from "bcryptjs"
 import db from "@/db/db"
 import { usersTable } from "@/db/schema"
