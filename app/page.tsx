@@ -20,6 +20,7 @@ import { LandingHeader } from "@/components/landing/landing-header"
 import { LandingHero } from "@/components/landing/landing-hero"
 import { LandingIntegrations } from "@/components/landing/landing-integrations"
 import { LandingJsonLd } from "@/components/landing/landing-json-ld"
+import { LandingLightTheme } from "@/components/landing/landing-light-theme"
 import { LandingPricing } from "@/components/landing/landing-pricing"
 import { LandingSecurity } from "@/components/landing/landing-security"
 import { LandingSources } from "@/components/landing/landing-sources"
@@ -63,14 +64,9 @@ export default async function Page() {
 
   return (
     <>
-      <a
-        href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:ring-3 focus:ring-ring"
-      >
-        Skip to content
-      </a>
+      <LandingLightTheme />
       <LandingHeader isAuthenticated={isAuthenticated} />
-      <main id="content">
+      <main>
         <LandingHero isAuthenticated={isAuthenticated} />
         <LandingContrast />
         <LandingSteps />

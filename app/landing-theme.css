@@ -15,9 +15,14 @@
   --muted: oklch(0.962 0.012 300);
   --muted-foreground: oklch(0.45 0.02 280);
   --accent: oklch(0.93 0.045 304.4);
-  --hero-warm: oklch(0.968 0.046 90);
-  --hero-lavender: oklch(0.84 0.1 304);
-  --hero-lavender-mid: oklch(0.9 0.065 305);
+  --hero-wash-from: #eff6ff;
+  --hero-wash-via: #ffffff;
+  --hero-wash-to: #fffbeb;
+  --hero-blob-primary: #1034a6;
+  --hero-blob-secondary: #ffb62e;
+  --hero-blob-blue: #54a2ff;
+  --hero-blob-purple: #c07eff;
+  --hero-blob-amber: #fcbb00;
   --accent-foreground: oklch(0.38 0.14 299);
   --border: oklch(0.92 0.018 300);
   --input: oklch(0.92 0.018 300);
@@ -26,83 +31,175 @@
   color-scheme: light;
 }
 
-.dark .landing-theme {
-  --background: oklch(0.24 0.03 80);
-  --foreground: oklch(0.97 0.01 300);
-  --card: oklch(0.25 0.025 300);
-  --card-foreground: oklch(0.97 0.01 300);
-  --popover: oklch(0.25 0.025 300);
-  --popover-foreground: oklch(0.97 0.01 300);
-  --primary: oklch(0.7 0.2 299);
-  --primary-foreground: oklch(0.18 0.04 300);
-  --secondary: oklch(0.3 0.04 300);
-  --secondary-foreground: oklch(0.95 0.02 300);
-  --muted: oklch(0.28 0.03 300);
-  --muted-foreground: oklch(0.75 0.02 300);
-  --accent: oklch(0.3 0.04 300);
-  --hero-warm: oklch(0.34 0.04 90);
-  --hero-lavender: oklch(0.4 0.08 304);
-  --hero-lavender-mid: oklch(0.34 0.05 305);
-  --accent-foreground: oklch(0.95 0.02 300);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.7 0.2 299);
-  color-scheme: dark;
-}
-
-/* Lavender wash on the right, strongest at the top-right and fading down. */
-.landing-wash-lavender {
-  background:
-    linear-gradient(
-      to left,
-      color-mix(in oklch, var(--hero-lavender-mid) 94%, transparent) 0%,
-      color-mix(in oklch, var(--hero-lavender-mid) 55%, transparent) 22%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 48rem 44rem at 104% -4%,
-      var(--hero-lavender) 0%,
-      color-mix(in oklch, var(--hero-lavender) 58%, transparent) 42%,
-      transparent 74%
-    );
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 58%,
-    transparent 90%
+/* Blue-to-amber wash from the reference hero. */
+.landing-hero-wash {
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--hero-wash-from) 95%, transparent),
+    color-mix(in srgb, var(--hero-wash-via) 95%, transparent),
+    color-mix(in srgb, var(--hero-wash-to) 95%, transparent)
   );
 }
 
-@media (max-width: 639px) {
-  .landing-wash-lavender {
-    background:
-      linear-gradient(
-        to left,
-        color-mix(in oklch, var(--hero-lavender-mid) 88%, transparent) 0%,
-        transparent 34%
-      ),
-      radial-gradient(
-        ellipse 16rem 20rem at 110% -8%,
-        var(--hero-lavender) 0%,
-        transparent 72%
-      );
+.landing-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  transform: translateZ(0);
+  will-change: transform;
+  animation: landing-blob-float 12s ease-in-out infinite;
+}
+
+.landing-blob-primary {
+  top: 2.5rem;
+  left: -5rem;
+  width: 15.625rem;
+  height: 15.625rem;
+  background: color-mix(in srgb, var(--hero-blob-primary) 10%, transparent);
+}
+
+.landing-blob-secondary {
+  top: 5rem;
+  right: -2.5rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: color-mix(in srgb, var(--hero-blob-secondary) 15%, transparent);
+  animation-duration: 14s;
+  animation-delay: 1s;
+}
+
+.landing-blob-blue {
+  bottom: -5rem;
+  left: 25%;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: color-mix(in srgb, var(--hero-blob-blue) 10%, transparent);
+  animation-duration: 16s;
+  animation-delay: 2s;
+}
+
+.landing-blob-purple,
+.landing-blob-primary-soft {
+  display: none;
+}
+
+.landing-blob-amber {
+  top: -2.5rem;
+  right: 25%;
+  width: 11.25rem;
+  height: 11.25rem;
+  background: color-mix(in srgb, var(--hero-blob-amber) 10%, transparent);
+  animation-duration: 22s;
+  animation-delay: 2.5s;
+}
+
+@media (min-width: 768px) {
+  .landing-blob {
+    filter: blur(100px);
+  }
+
+  .landing-blob-primary {
+    width: 25rem;
+    height: 25rem;
+    background: color-mix(in srgb, var(--hero-blob-primary) 5%, transparent);
+  }
+
+  .landing-blob-secondary {
+    right: -8rem;
+    width: 21.875rem;
+    height: 21.875rem;
+    background: color-mix(in srgb, var(--hero-blob-secondary) 10%, transparent);
+  }
+
+  .landing-blob-blue {
+    width: 18.75rem;
+    height: 18.75rem;
+    background: color-mix(in srgb, var(--hero-blob-blue) 5%, transparent);
+  }
+
+  .landing-blob-amber {
+    top: -5rem;
+    right: 0;
+    width: 18.75rem;
+    height: 18.75rem;
+    background: color-mix(in srgb, var(--hero-blob-amber) 5%, transparent);
   }
 }
 
-/* Warm wash in the lower-left, matching the original hero. */
-.landing-wash-warm {
-  background:
-    radial-gradient(
-      ellipse 56rem 50rem at -8% 100%,
-      var(--hero-warm) 0%,
-      color-mix(in oklch, var(--hero-warm) 82%, transparent) 40%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 26rem 32rem at -6% 72%,
-      color-mix(in oklch, var(--hero-warm) 70%, transparent) 0%,
-      transparent 70%
-    );
+@media (min-width: 1024px) {
+  .landing-blob-primary {
+    width: 31.25rem;
+    height: 31.25rem;
+    background: color-mix(in srgb, var(--hero-blob-primary) 25%, transparent);
+  }
+
+  .landing-blob-secondary {
+    right: -2.5rem;
+    width: 28.125rem;
+    height: 28.125rem;
+    background: color-mix(in srgb, var(--hero-blob-secondary) 35%, transparent);
+  }
+
+  .landing-blob-blue {
+    width: 25rem;
+    height: 25rem;
+    background: color-mix(in srgb, var(--hero-blob-blue) 20%, transparent);
+  }
+
+  .landing-blob-purple,
+  .landing-blob-primary-soft {
+    display: block;
+  }
+
+  .landing-blob-purple {
+    right: -2.5rem;
+    bottom: 5rem;
+    width: 21.875rem;
+    height: 21.875rem;
+    background: color-mix(in srgb, var(--hero-blob-purple) 15%, transparent);
+    animation-duration: 18s;
+    animation-delay: 0.5s;
+  }
+
+  .landing-blob-primary-soft {
+    top: 33.333%;
+    left: 33.333%;
+    width: 18.75rem;
+    height: 18.75rem;
+    background: color-mix(in srgb, var(--hero-blob-primary) 15%, transparent);
+    animation-duration: 20s;
+    animation-delay: 1.5s;
+  }
+
+  .landing-blob-amber {
+    top: -2.5rem;
+    right: 25%;
+    width: 23.75rem;
+    height: 23.75rem;
+    background: color-mix(in srgb, var(--hero-blob-amber) 25%, transparent);
+  }
+}
+
+@keyframes landing-blob-float {
+  0%,
+  100% {
+    transform: translateZ(0) scale(1) translate(0);
+  }
+  25% {
+    transform: translateZ(0) scale(1.1) translate(20px, -20px);
+  }
+  50% {
+    transform: translateZ(0) scale(1.15) translate(0);
+  }
+  75% {
+    transform: translateZ(0) scale(1.1) translate(-20px, 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-blob {
+    animation: none;
+  }
 }
 
 /* Faint grid that starts near 20% from the left and continues to the edge. */
