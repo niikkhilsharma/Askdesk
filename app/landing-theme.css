@@ -39,6 +39,7 @@
     color-mix(in srgb, var(--hero-wash-via) 95%, transparent),
     color-mix(in srgb, var(--hero-wash-to) 95%, transparent)
   );
+  mask-image: none;
 }
 
 .landing-blob {
