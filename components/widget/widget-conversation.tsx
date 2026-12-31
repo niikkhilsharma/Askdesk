@@ -16,6 +16,10 @@ import {
   writeVisitorMessages,
   type VisitorRefresh,
 } from "@/lib/chat/visitor-thread"
+import {
+  assistantReplyVisible,
+  visiblePartText,
+} from "@/lib/chat/visible-message"
 import { originFromReferer } from "@/lib/install/origin"
 
 type VisitorSession = {
@@ -86,20 +90,6 @@ function refreshFromMessage(data: unknown): VisitorRefresh | null {
   }
 
   return null
-}
-
-/** Returns a part's text when a visitor can read it. */
-function visiblePartText(part: UIMessage["parts"][number]) {
-  if (part.type !== "text" || typeof part.text !== "string") {
-    return null
-  }
-
-  return part.text.trim().length > 0 ? part.text : null
-}
-
-/** Reports whether this assistant message already has reply text. */
-function assistantReplyVisible(message: UIMessage) {
-  return message.parts.some((part) => visiblePartText(part) !== null)
 }
 
 /** Live visitor thread for one bot, kept in this browser. */

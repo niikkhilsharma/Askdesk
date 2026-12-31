@@ -9,6 +9,8 @@ import {
   CHUNK_OVERLAP,
   CHUNK_SIZE,
 } from "@/lib/knowledge-base/constants"
+import { embedTextsForIngest } from "@/lib/knowledge-base/ingest-embed"
+import { calculateIngestEmbeddingCostUsd } from "@/lib/knowledge-base/ingest-embedding-cost"
 import { deleteDocumentVectors, getUserVectorStore } from "@/lib/pinecone"
 
 const LAST_ERROR_MAX_LENGTH = 1000
@@ -135,7 +137,11 @@ export async function ingestDocument(
 
     await deleteDocumentVectors(claimed.userId, claimed.id).catch(() => undefined)
 
-    await vectorStore.addDocuments(chunks, {
+    const chunkTexts = chunks.map((chunk) => chunk.pageContent)
+    const { vectors, totalTokens } = await embedTextsForIngest(chunkTexts)
+    const ingestCostUsd = calculateIngestEmbeddingCostUsd(totalTokens)
+
+    await vectorStore.addVectors(vectors, chunks, {
       ids: chunks.map((_, index) => `${claimed.id}-${index}`),
     })
 
@@ -145,6 +151,8 @@ export async function ingestDocument(
         status: "ready",
         lastError: null,
         indexedAt: new Date(),
+        ingestEmbeddingTokens: totalTokens,
+        ingestCostUsd,
         updatedAt: new Date(),
       })
       .where(eq(documentsTable.id, claimed.id))

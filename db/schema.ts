@@ -1,5 +1,6 @@
 import {
   integer,
+  numeric,
   pgTable,
   text,
   timestamp,
@@ -63,6 +64,8 @@ export const documentsTable = pgTable("documents", {
     .default("pending"),
   lastError: text(),
   indexedAt: timestamp(),
+  ingestEmbeddingTokens: integer(),
+  ingestCostUsd: numeric({ precision: 20, scale: 8 }),
   createdAt: timestamp().defaultNow().notNull(),
   updatedAt: timestamp().defaultNow().notNull(),
 })

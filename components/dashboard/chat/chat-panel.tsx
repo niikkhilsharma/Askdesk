@@ -1,9 +1,11 @@
 "use client"
 
 import AssistantMessageBubble from "@/components/widget/assistant-message-bubble"
+import AssistantReplyLoader from "@/components/widget/assistant-reply-loader"
 import UserMessageBubble from "@/components/widget/user-message-bubble"
 import WidgetInput from "@/components/widget/widget-input"
 import { Button } from "@/components/ui/button"
+import { isAwaitingAssistantReply } from "@/lib/chat/visible-message"
 import { useChat } from "@ai-sdk/react"
 
 const STARTER_PROMPTS = [
@@ -17,6 +19,7 @@ const STARTER_PROMPTS = [
 export function ChatPanel() {
   const { messages, sendMessage, status } = useChat()
   const busy = status === "submitted" || status === "streaming"
+  const awaitingReply = isAwaitingAssistantReply(messages, busy)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-muted/30">
@@ -70,10 +73,12 @@ export function ChatPanel() {
             </div>
           ))
         )}
+        {awaitingReply ? <AssistantReplyLoader /> : null}
       </div>
 
       <WidgetInput
         sendMessage={sendMessage}
+        disabled={busy}
         className="shrink-0 rounded-b-xl border-t-0"
       />
     </div>
