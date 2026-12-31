@@ -56,9 +56,12 @@ export const signUploadSchema = z.object({
   fileName: pdfFileNameSchema,
   bytes: z
     .number({ error: "File size is required" })
-    .int("File size must be a whole number") 
+    .int("File size must be a whole number")
     .positive("File size must be greater than zero")
-    .max(MAX_UPLOAD_BYTES, `File must be ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB or smaller`),
+    .max(
+      MAX_UPLOAD_BYTES,
+      `File must be ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB or smaller`
+    ),
 })
 
 export const confirmUploadSchema = z.object({

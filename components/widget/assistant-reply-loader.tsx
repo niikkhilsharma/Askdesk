@@ -1,20 +1,21 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { DotsLoader } from "@/components/ui/dots-loader"
 
-import styles from "@/components/widget/assistant-reply-loader.module.css"
-
-/** Holds the assistant's place with a three-dot loader while a reply is on its way. */
+/** Holds the assistant's place with a loader while a reply is on its way. */
 export default function AssistantReplyLoader() {
   return (
     <div
-      className="flex items-center gap-2 rounded-lg p-2"
+      className="flex items-start gap-2 rounded-lg p-2"
       role="status"
       aria-live="polite"
     >
-      <Avatar>
+      <Avatar className="mt-1">
         <AvatarFallback>A</AvatarFallback>
       </Avatar>
       <span className="sr-only">Assistant is replying</span>
-      <span className={styles.loader} aria-hidden="true" />
+      <div className="flex max-w-[80%] flex-col rounded-lg bg-muted px-2.5 py-1.5">
+        <DotsLoader className="text-foreground" />
+      </div>
     </div>
   )
 }

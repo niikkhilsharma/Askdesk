@@ -10,6 +10,7 @@ import {
 } from "@/app/actions/knowledge-base"
 import { Button } from "@/components/ui/button"
 import type { Document, DocumentStatus } from "@/db/schema"
+import { formatIngestCostUsd } from "@/lib/knowledge-base/ingest-embedding-cost"
 import { cn } from "@/lib/utils"
 
 function formatBytes(bytes: number) {
@@ -115,6 +116,18 @@ export function DocumentList({ documents }: DocumentListProps) {
             <p className="text-sm text-muted-foreground">
               {formatBytes(document.bytes)} · {formatDate(document.createdAt)}
             </p>
+            {document.status === "ready" &&
+            document.ingestEmbeddingTokens != null &&
+            document.ingestCostUsd != null ? (
+              <p className="mt-1 text-sm text-muted-foreground">
+                Ingest cost {formatIngestCostUsd(String(document.ingestCostUsd))}
+                {" · "}
+                {new Intl.NumberFormat("en-US").format(
+                  document.ingestEmbeddingTokens
+                )}{" "}
+                embedding tokens
+              </p>
+            ) : null}
             {document.status === "failed" && document.lastError ? (
               <p className="mt-1 text-sm text-destructive">{document.lastError}</p>
             ) : null}
