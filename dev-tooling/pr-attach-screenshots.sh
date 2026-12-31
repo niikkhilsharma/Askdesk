@@ -15,7 +15,7 @@ Options:
 Requires: gh (authenticated), curl, jq, python3.
 
 Example:
-  ./scripts/pr-attach-screenshots.sh 19 \
+  ./dev-tooling/pr-attach-screenshots.sh 19 \
     --step "Dashboard chat shows the dots loader" ~/shots/chat.png \
     --step "Knowledge Base lists ingest cost" ~/shots/kb.png
 EOF
